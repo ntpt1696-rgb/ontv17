@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <!-- Ngăn Google TTS chặn yêu cầu từ GitHub Pages trên Chrome/Cốc Cốc máy tính -->
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Vườn Ươm 1/7 - Bé Vui Ôn Tập Cùng Cô Thảo</title>
     <!-- Tailwind CSS -->
@@ -27,14 +29,18 @@
         /* Cỡ chữ động theo nút A+ / A- */
         .scaled-text {
             font-size: calc(1.125rem * var(--font-scale));
-            line-height: 1.5;
+            line-height: 1.55;
+        }
+        .scaled-poem {
+            font-size: calc(1.22rem * var(--font-scale));
+            line-height: 1.75;
         }
         .scaled-card-lg {
-            font-size: calc(1.5rem * var(--font-scale));
+            font-size: calc(1.45rem * var(--font-scale));
             line-height: 1.25;
         }
         .scaled-word {
-            font-size: calc(1.18rem * var(--font-scale));
+            font-size: calc(1.15rem * var(--font-scale));
             line-height: 1.3;
         }
         /* Hiệu ứng chạm thẻ và sóng âm khi đang đọc */
@@ -43,7 +49,7 @@
             user-select: none;
         }
         .sound-card:active {
-            transform: scale(0.94);
+            transform: scale(0.95);
         }
         .sound-card.speaking {
             border-color: #f59e0b !important;
@@ -57,7 +63,7 @@
         }
         @keyframes pulseSpeak {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+            50% { transform: scale(1.03); }
         }
         /* Ngăn kéo Cài đặt trượt từ dưới lên */
         .drawer-backdrop {
@@ -66,7 +72,7 @@
         .drawer-panel {
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        /* Ẩn thanh cuộn ngang cho dải nút chọn đề */
+        /* Ẩn thanh cuộn ngang */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -101,9 +107,7 @@
             <!-- Thẻ chọn nhân vật & nhập tên -->
             <div class="bg-white rounded-3xl p-5 shadow-lg border-2 border-amber-200 my-4">
                 <p class="text-sm font-bold text-slate-700 mb-3 text-center">1. Bé chọn bạn đồng hành nhé:</p>
-                <div id="avatarPicker" class="grid grid-cols-4 gap-2 mb-5">
-                    <!-- Render bằng JS -->
-                </div>
+                <div id="avatarPicker" class="grid grid-cols-4 gap-2 mb-5"></div>
 
                 <label for="studentNameInput" class="block text-sm font-bold text-slate-700 mb-2 text-center">
                     2. Nhập họ và tên của bé:
@@ -129,7 +133,7 @@
             </div>
 
             <div class="text-center pb-3 text-xs text-slate-500">
-                Bấm <b>BẮT ĐẦU HỌC</b> để mở khóa giọng đọc tiếng Việt trên điện thoại 📱
+                Bấm <b>BẮT ĐẦU HỌC</b> để bật giọng đọc tiếng Việt trên điện thoại & máy tính 📱💻
             </div>
         </div>
     </div>
@@ -165,7 +169,6 @@
 
         <!-- TAB 1: BẢNG ÂM - VẦN -->
         <section id="tabAmVan" class="space-y-3">
-            <!-- Thanh chọn 3 nhóm con -->
             <div class="grid grid-cols-3 gap-1.5 bg-amber-100/80 p-1.5 rounded-2xl border border-amber-200">
                 <button type="button" data-subtab="dau" class="amvan-subtab py-2.5 rounded-xl text-sm font-bold transition bg-white text-orange-600 shadow-sm">
                     Dấu thanh (5)
@@ -178,26 +181,51 @@
                 </button>
             </div>
 
-            <!-- Gợi ý nhỏ -->
             <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-800">
                 <span>👆 Chạm vào từng ô để nghe cô đọc nhé!</span>
                 <span id="amVanProgressBadge" class="font-bold text-sky-700 shrink-0 ml-2">0/150</span>
             </div>
 
-            <!-- Lưới hiển thị Dấu / Âm / Vần -->
-            <div id="amVanGrid" class="grid gap-2">
-                <!-- Render bằng JS -->
-            </div>
+            <div id="amVanGrid" class="grid gap-2"></div>
         </section>
 
-        <!-- TAB 2: LUYỆN ĐỀ (5 ĐỀ ÔN TẬP) -->
-        <section id="tabLuyenDe" class="hidden space-y-3">
-            <!-- Dải chọn Đề 1 - Đề 5 -->
-            <div id="examSelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                <!-- Render bằng JS -->
+        <!-- TAB 2: KIỂM TRA ĐỌC (PHẦN MỚI QUAN TRỌNG TỪ FILE DOC THANH TIENG K1) -->
+        <section id="tabKiemTra" class="hidden space-y-3">
+            <!-- Thẻ tóm tắt điểm Kiểm Tra Đọc -->
+            <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-3 border-2 border-orange-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 uppercase">
+                        <span>⭐</span> Ôn Thi Trọng Tâm
+                    </div>
+                    <div class="text-base font-bold text-slate-800">Kiểm Tra Đọc Thành Tiếng</div>
+                </div>
+                <div class="text-right bg-white px-3 py-1.5 rounded-xl border border-amber-200">
+                    <div class="text-[10px] text-slate-500">Tổng điểm</div>
+                    <div id="ktTotalScore" class="text-lg font-bold text-emerald-600 leading-tight">0.0 / 10</div>
+                </div>
             </div>
 
-            <!-- Thẻ tóm tắt điểm đề hiện tại -->
+            <!-- 3 bước con của Kiểm Tra Đọc -->
+            <div class="grid grid-cols-3 gap-1.5 bg-amber-100/80 p-1.5 rounded-2xl border border-amber-200">
+                <button type="button" data-ktstep="van" class="kt-step-btn py-2 rounded-xl text-xs font-bold bg-white text-orange-600 shadow-sm">
+                    1. Ôn Vần (2đ)
+                </button>
+                <button type="button" data-ktstep="tu" class="kt-step-btn py-2 rounded-xl text-xs font-bold text-slate-600">
+                    2. Ôn Từ (2đ)
+                </button>
+                <button type="button" data-ktstep="dochieu" class="kt-step-btn py-2 rounded-xl text-xs font-bold text-slate-600">
+                    3. Đọc Hiểu (6đ)
+                </button>
+            </div>
+
+            <!-- Vùng nội dung từng bước Kiểm Tra Đọc -->
+            <div id="ktStepContent" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: LUYỆN ĐỀ (5 ĐỀ ÔN TẬP) -->
+        <section id="tabLuyenDe" class="hidden space-y-3">
+            <div id="examSelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
             <div class="bg-white rounded-2xl p-3 border border-amber-200 shadow-sm flex items-center justify-between">
                 <div>
                     <div id="currentExamTitle" class="text-sm font-bold text-orange-700">Đề Ôn Tập Số 1</div>
@@ -209,7 +237,6 @@
                 </div>
             </div>
 
-            <!-- Thanh 4 bước luyện tập trong đề -->
             <div class="grid grid-cols-4 gap-1 bg-amber-100/80 p-1 rounded-2xl border border-amber-200">
                 <button type="button" data-step="van" class="exam-step-btn py-2 rounded-xl text-xs font-bold bg-white text-orange-600 shadow-sm">
                     1. Vần
@@ -225,15 +252,11 @@
                 </button>
             </div>
 
-            <!-- Vùng nội dung từng bước -->
-            <div id="examStepContent" class="space-y-3">
-                <!-- Render bằng JS -->
-            </div>
+            <div id="examStepContent" class="space-y-3"></div>
         </section>
 
-        <!-- TAB 3: PHIẾU KHEN ĐIỆN TỬ & BẢNG THÀNH TÍCH -->
+        <!-- TAB 4: PHIẾU KHEN ĐIỆN TỬ & BẢNG THÀNH TÍCH -->
         <section id="tabPhieuKhen" class="hidden space-y-4">
-            <!-- Phiếu Khen Điện Tử vừa khít màn hình điện thoại -->
             <div class="certificate-frame rounded-3xl p-4 text-center relative overflow-hidden">
                 <div class="text-xs font-bold uppercase tracking-wider text-amber-800">
                     Trường Tiểu học Ngô Mây • Lớp 1/7
@@ -258,12 +281,12 @@
                         <div id="certStars" class="text-lg font-bold text-amber-600">⭐ 0</div>
                     </div>
                     <div class="bg-white/90 rounded-2xl p-2 border border-amber-200">
-                        <div class="text-[11px] text-slate-500">Điểm TB</div>
-                        <div id="certAvgScore" class="text-lg font-bold text-emerald-600">0.0/10</div>
+                        <div class="text-[11px] text-slate-500">Kiểm Tra Đọc</div>
+                        <div id="certKTScore" class="text-lg font-bold text-rose-600">0.0/10</div>
                     </div>
                     <div class="bg-white/90 rounded-2xl p-2 border border-amber-200">
-                        <div class="text-[11px] text-slate-500">Âm - Vần</div>
-                        <div id="certAmVan" class="text-lg font-bold text-sky-600">0/150</div>
+                        <div class="text-[11px] text-slate-500">TB 5 Đề</div>
+                        <div id="certAvgScore" class="text-lg font-bold text-emerald-600">0.0/10</div>
                     </div>
                 </div>
 
@@ -281,18 +304,16 @@
                     type="button"
                     class="w-full mt-4 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-base shadow-md active:scale-95 transition flex items-center justify-center gap-2"
                 >
-                    <span>🔊</span> Nghe Cô Thảo khen bé
+                    <span>🔊</span> Nghe Cô Thảo khen
                 </button>
             </div>
 
-            <!-- Bảng điểm chi tiết 5 đề -->
+            <!-- Bảng điểm chi tiết Kiểm Tra Đọc & 5 Đề -->
             <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm">
                 <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
-                    <span>📊</span> Bảng điểm 5 Đề Ôn Tập
+                    <span>📊</span> Bảng điểm chi tiết của bé
                 </h3>
-                <div id="scoreSummaryList" class="space-y-2">
-                    <!-- Render bằng JS -->
-                </div>
+                <div id="scoreSummaryList" class="space-y-2"></div>
                 <p class="text-[11px] text-slate-500 text-center mt-3">
                     📸 Phụ huynh có thể chụp màn hình Phiếu Khen này gửi Zalo cho Cô Thảo nhé!
                 </p>
@@ -300,19 +321,24 @@
         </section>
     </main>
 
-    <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (3 TAB) ==================== -->
-    <nav class="fixed bottom-0 z-30 w-full max-w-md bg-white/95 backdrop-blur border-t border-amber-200 px-2 py-1.5 grid grid-cols-3 gap-1 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (4 TAB) ==================== -->
+    <nav class="fixed bottom-0 z-30 w-full max-w-md bg-white/95 backdrop-blur border-t border-amber-200 px-1.5 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
         <button type="button" data-tab="amvan" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-orange-600 bg-amber-100/80 font-bold transition">
             <span class="text-xl leading-none">🔤</span>
-            <span class="text-xs mt-1">Âm - Vần</span>
+            <span class="text-[11px] mt-1">Âm - Vần</span>
+        </button>
+        <button type="button" data-tab="kiemtra" class="bottom-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
+            <span class="absolute top-0.5 right-1.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[9px] font-bold leading-tight">Mới</span>
+            <span class="text-xl leading-none">⭐</span>
+            <span class="text-[11px] mt-1">Kiểm Tra</span>
         </button>
         <button type="button" data-tab="luyende" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
             <span class="text-xl leading-none">📖</span>
-            <span class="text-xs mt-1">Luyện Đề</span>
+            <span class="text-[11px] mt-1">Luyện Đề</span>
         </button>
         <button type="button" data-tab="phieukhen" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
             <span class="text-xl leading-none">🏆</span>
-            <span class="text-xs mt-1">Phiếu Khen</span>
+            <span class="text-[11px] mt-1">Phiếu Khen</span>
         </button>
     </nav>
 
@@ -332,10 +358,10 @@
                     <div class="text-sm font-bold text-slate-700 mb-2">🔊 Tốc độ giọng đọc</div>
                     <div class="grid grid-cols-2 gap-2">
                         <button id="speedSlowBtn" type="button" class="py-2.5 rounded-xl font-bold text-sm border-2 transition">
-                            🐢 Đọc Chậm
+                            🐢 Đọc Chậm (0.72)
                         </button>
                         <button id="speedNormalBtn" type="button" class="py-2.5 rounded-xl font-bold text-sm border-2 transition">
-                            🐇 Đọc Vừa
+                            🐇 Đọc Vừa (0.90)
                         </button>
                     </div>
                 </div>
@@ -361,32 +387,31 @@
                     👤 Đổi tên học sinh / Chọn nhân vật khác
                 </button>
 
-                <!-- Bảng nhắc 6 file ghi âm riêng cho Cô Thảo -->
-                <div class="bg-emerald-50/80 rounded-2xl p-3.5 border border-emerald-200">
-                    <div class="text-xs font-bold text-emerald-800 mb-2">
-                        🎙️ Danh sách 6 file ghi âm riêng (thư mục <code class="bg-white px-1 rounded">audio/</code>):
+                <!-- Thẻ gập gọn nhắc 6 file ghi âm riêng -->
+                <details class="bg-emerald-50/80 rounded-2xl p-3.5 border border-emerald-200">
+                    <summary class="text-xs font-bold text-emerald-800 cursor-pointer select-none">
+                        🎙️ Xem danh sách 6 file ghi âm riêng (thư mục audio/)
+                    </summary>
+                    <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-700 mt-2.5">
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ă</b> → <span class="text-emerald-700">aw.mp3 / .m4a</span></div>
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>â</b> → <span class="text-emerald-700">aa.mp3 / .m4a</span></div>
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ay</b> → <span class="text-emerald-700">ay.mp3 / .m4a</span></div>
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>uôi</b> → <span class="text-emerald-700">uoi.mp3 / .m4a</span></div>
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ươu</b> → <span class="text-emerald-700">uou.mp3 / .m4a</span></div>
+                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>oc</b> → <span class="text-emerald-700">oc.mp3 / .m4a</span></div>
                     </div>
-                    <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ă</b> → <span class="text-emerald-700">aw.mp3 / aw.m4a</span></div>
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>â</b> → <span class="text-emerald-700">aa.mp3 / aa.m4a</span></div>
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ay</b> → <span class="text-emerald-700">ay.mp3 / ay.m4a</span></div>
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>uôi</b> → <span class="text-emerald-700">uoi.mp3 / uoi.m4a</span></div>
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>ươu</b> → <span class="text-emerald-700">uou.mp3 / uou.m4a</span></div>
-                        <div class="bg-white rounded-lg px-2 py-1 border border-emerald-100"><b>oc</b> → <span class="text-emerald-700">oc.mp3 / oc.m4a</span></div>
-                    </div>
-                </div>
+                </details>
             </div>
         </div>
     </div>
 
-    <!-- Hộp thông báo nổi nhẹ (Toast - không bao giờ dùng alert) -->
-    <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800/90 text-white text-xs font-bold shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 whitespace-nowrap">
-    </div>
+    <!-- Hộp thông báo nổi nhẹ (Toast) -->
+    <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800/90 text-white text-xs font-bold shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 whitespace-nowrap"></div>
 </div>
 
 <script>
 /* ============================================================================
-   1. DỮ LIỆU TRỌN VẸN TỪ 6 PHIẾU BÀI TẬP LỚP 1/7 CỦA CÔ THẢO
+   1. DỮ LIỆU TRỌN VẸN: BẢNG ÂM-VẦN + KIỂM TRA ĐỌC (PDF) + 5 ĐỀ ÔN TẬP
    ============================================================================ */
 const AVATARS = [
     { id: 'bear', emoji: '🐻', label: 'Bé Gấu' },
@@ -395,7 +420,7 @@ const AVATARS = [
     { id: 'dog', emoji: '🐶', label: 'Bé Cún' }
 ];
 
-// Bảng Âm - Vần (Ảnh 1)
+// --- TAB 1: BẢNG ÂM - VẦN ---
 const DAU_THANH = [
     { symbol: '\\', name: 'dấu huyền' },
     { symbol: '/', name: 'dấu sắc' },
@@ -415,13 +440,108 @@ const VAN_TONG_HOP = [
     'ăn', 'ôn', 'ơn', 'en', 'ên', 'in', 'iên', 'yên', 'uôn', 'ươn', 'ang', 'ông', 'ăng',
     'âng', 'ong', 'ung', 'ưng', 'eng', 'iêng', 'uông', 'ương', 'anh', 'inh', 'ênh', 'om', 'am',
     'ăm', 'âm', 'ôm', 'ơm', 'em', 'êm', 'im', 'um', 'iêm', 'yêm', 'uôm', 'ươm', 'ot',
-    'at', 'ăt', 'ât', 'ôt', 'ơt', 'et', 'êt', 'ut', 'ưt', 'it', 'iêt', 'uôt', 'ươt',
+    'at', 'ăt', 'ât', 'ôt', 'et', 'êt', 'ut', 'ưt', 'it', 'iêt', 'uôt', 'ươt',
     'oc', 'ac', 'uc', 'ưc', 'ôc', 'ăc', 'âc', 'uôc', 'iêc', 'ươc', 'ach', 'ich', 'êch',
     'op', 'ap', 'ăp', 'âp', 'ôp', 'ep', 'êp', 'ip', 'up', 'ơp', 'iêp', 'ươp', 'oa',
     'oe'
 ];
 
-// 5 Đề Ôn Tập (Ảnh 2 - Ảnh 6)
+// --- TAB 2: KIỂM TRA ĐỌC THÀNH TIẾNG (TỪ FILE DOC THANH TIENG K1.PDF) ---
+const KT_RHYMES = [
+    'ay', 'um', 'ang', 'uân', 'ung',
+    'inh', 'ach', 'uông', 'op', 'uyên',
+    'uyêt', 'ich', 'im', 'ương', 'ươc',
+    'uê', 'oan', 'oai', 'uy', 'ươu',
+    'oat', 'iêp', 'oăt', 'ươt', 'ươp',
+    'oa', 'ơn', 'ơi', 'oe', 'uôt',
+    'uôm', 'yên', 'iêt', 'yêu'
+];
+
+const KT_WORDS = [
+    'bưu điện', 'gửi quà', 'gần gũi', 'khung cửi', 'chuột túi',
+    'quả cam', 'vầng trăng', 'rì rào', 'ngoan ngoãn', 'thổi sáo',
+    'ghế gỗ', 'dưa gang', 'quả thị', 'cánh buồm', 'váy xòe',
+    'xúc xắc', 'máy tính', 'ca nô', 'giàn mướp', 'yếm dài',
+    'khuân vác', 'chăm học', 'bồ kết', 'cội nguồn', 'tuyệt đẹp',
+    'tấm lưới', 'đèn pin', 'khiêm tốn', 'nhọn hoắt', 'sắp xếp',
+    'âu yếm', 'ghẹ đỏ', 'nườm nượp', 'bàn chân'
+];
+
+const KT_PASSAGES = [
+    {
+        id: 'kt1',
+        title: 'Bé ngoan đi học',
+        type: 'poem',
+        content: 'Bé ngoan đến trường\nHọc hành chăm chỉ\nGiúp đỡ bạn bè\nChia sẻ đồ chơi.',
+        question: 'Bé ngoan đến trường đã làm những điều gì?',
+        options: [
+            'Học hành chăm chỉ, giúp đỡ bạn bè, chia sẻ đồ chơi.',
+            'Chỉ chơi đùa, không học bài.',
+            'Ngủ gật trong lớp học.'
+        ],
+        correct: 0
+    },
+    {
+        id: 'kt2',
+        title: 'Hoa giấy',
+        type: 'poem',
+        content: 'Mỏng như là giấy\nMưa nắng nào phai\nTên nghe rất mỏng\nNhưng mà dẻo dai.',
+        question: 'Bài thơ nói đến loài hoa nào?',
+        options: ['Hoa hồng', 'Hoa giấy', 'Hoa mai'],
+        correct: 1
+    },
+    {
+        id: 'kt3',
+        title: 'Tập thể dục với bà',
+        type: 'poem',
+        content: 'Bé ơi mau thức dậy\nTập thể dục với bà\nHai bà cháu chúng ta\nCùng sống vui, sống khỏe.',
+        question: 'Hai bà cháu tập thể dục để làm gì?',
+        options: [
+            'Để đi học đúng giờ',
+            'Để cùng sống vui, sống khỏe',
+            'Để tưới hoa ngoài vườn'
+        ],
+        correct: 1
+    },
+    {
+        id: 'kt4',
+        title: 'Đi học đúng giờ',
+        type: 'poem',
+        content: 'Em đang say ngủ\nQuên cả giờ rồi\nChú đồng hồ nhắc\nMau mau dậy thôi.',
+        question: 'Cái gì nhắc bé mau dậy đến trường?',
+        options: ['Chú đồng hồ', 'Chú gà trống', 'Tiếng chuông trường'],
+        correct: 0
+    },
+    {
+        id: 'kt5',
+        title: 'Hương gỗ',
+        type: 'prose',
+        content: 'Tuấn rất yêu cái mùi hương gỗ. Tối tối, Tuấn đi ngủ, hương gỗ như còn theo Tuấn vào trong cả giấc mơ.',
+        question: 'Tuấn rất yêu thích mùi gì trong bài?',
+        options: ['Mùi hoa sen', 'Mùi bánh ngọt', 'Mùi hương gỗ'],
+        correct: 2
+    },
+    {
+        id: 'kt6',
+        title: 'Mùa xuân đến',
+        type: 'prose',
+        content: 'Hoa mận vừa tàn thì mùa xuân đến. Bầu trời ngày càng thêm xanh. Nắng vàng ngày càng rực rỡ. Vườn cây lại đâm chồi nẩy lộc.',
+        question: 'Hoa mận vừa tàn thì mùa gì lại đến?',
+        options: ['Mùa xuân', 'Mùa hè', 'Mùa đông'],
+        correct: 0
+    },
+    {
+        id: 'kt7',
+        title: 'Hoa mai',
+        type: 'prose',
+        content: 'Hoa mai cũng có năm cánh như hoa đào, nhưng cánh hoa mai to hơn cánh hoa đào một chút. Những nụ mai không phải màu hồng mà xanh ngời màu ngọc bích.',
+        question: 'Những nụ hoa mai màu gì?',
+        options: ['Màu hồng', 'Màu vàng rực', 'Xanh ngời màu ngọc bích'],
+        correct: 2
+    }
+];
+
+// --- TAB 3: 5 ĐỀ ÔN TẬP ---
 const EXAMS = [
     {
         id: 'de1',
@@ -439,12 +559,12 @@ const EXAMS = [
         questions: [
             {
                 q: 'Câu chuyện trên có mấy nhân vật?',
-                options: ['Có 2 nhân vật (Cò và Vạc)', 'Có 3 nhân vật', 'Có 4 nhân vật'],
+                options: ['2 nhân vật (Cò và Vạc)', '3 nhân vật', '4 nhân vật'],
                 correct: 0
             },
             {
                 q: 'Cò là một học sinh như thế nào?',
-                options: ['Lười biếng, hay ngủ gật', 'Chăm chỉ học tập, được thầy yêu bạn mến', 'Hay đi chơi công viên'],
+                options: ['Lười biếng, hay ngủ gật', 'Chăm chỉ học tập, được thầy yêu bạn mến', 'Hay đi học muộn'],
                 correct: 1
             }
         ]
@@ -465,12 +585,12 @@ const EXAMS = [
         questions: [
             {
                 q: 'Họa mi hót như thế nào?',
-                options: ['Họa mi hót hay', 'Họa mi không biết hót', 'Họa mi hót rất nhỏ'],
+                options: ['Hót rất hay', 'Không biết hót', 'Hót rất nhỏ'],
                 correct: 0
             },
             {
                 q: 'Vịt con nhờ họa mi làm gì?',
-                options: ['Nhờ họa mi dạy bơi', 'Nhờ họa mi dạy hót', 'Nhờ họa mi đi chợ'],
+                options: ['Nhờ họa mi dạy bơi', 'Nhờ họa mi dạy hót', 'Nhờ họa mi dạy bay'],
                 correct: 1
             }
         ]
@@ -491,13 +611,13 @@ const EXAMS = [
         questions: [
             {
                 q: 'Đoạn văn trên nói về con vật nào?',
-                options: ['Đàn vịt con', 'Đàn ngan con', 'Đàn gà con'],
+                options: ['Đàn gà con', 'Đàn ngan con', 'Đàn vịt con'],
                 correct: 1
             },
             {
                 q: 'Bà chỉ cho đàn ngan ăn gì?',
-                options: ['Ăn cá nhỏ và ăn cám', 'Ăn rau và bánh ngọt', 'Ăn cơm và cá chép'],
-                correct: 0
+                options: ['Ăn thóc và ngô', 'Ăn rau xanh', 'Ăn cá nhỏ và ăn cám'],
+                correct: 2
             }
         ]
     },
@@ -517,13 +637,13 @@ const EXAMS = [
         questions: [
             {
                 q: 'Cậu bé trong câu chuyện tên gì?',
-                options: ['Cậu bé tên Nam', 'Cậu bé tên Nguyên', 'Cậu bé tên Lan'],
+                options: ['Nam', 'Nguyên', 'Tuấn'],
                 correct: 1
             },
             {
                 q: 'Cậu bé đã tặng món quà gì cho ngày sinh nhật mẹ?',
-                options: ['Một bó hoa tươi', 'Một bức tranh tự vẽ', 'Một chiếc bánh ngọt'],
-                correct: 1
+                options: ['Một bó hoa tươi', 'Một chiếc bánh kem', 'Một bức tranh mang tên Gia đình vui vẻ'],
+                correct: 2
             }
         ]
     },
@@ -543,12 +663,12 @@ const EXAMS = [
         questions: [
             {
                 q: 'Trong bài, trường của em có những gì?',
-                options: ['Có rất nhiều hoa và cây xanh', 'Có dòng sông và cầu gỗ', 'Có đàn chào mào'],
+                options: ['Có rất nhiều hoa và cây xanh', 'Có ao cá lớn', 'Có vườn thú'],
                 correct: 0
             },
             {
                 q: 'Sau khi tan học em và các bạn thường làm gì?',
-                options: ['Đi đá bóng ngoài sân', 'Tưới nước, bắt sâu cho cây', 'Đi tắm biển'],
+                options: ['Đá bóng ngoài sân', 'Tưới nước, bắt sâu cho cây', 'Đi ăn kem'],
                 correct: 1
             }
         ]
@@ -556,10 +676,10 @@ const EXAMS = [
 ];
 
 /* ============================================================================
-   2. HỆ THỐNG ÂM THANH & GIỌNG ĐỌC TIẾNG VIỆT 2 LỚP + 6 FILE GHI ÂM RIÊNG
+   2. HỆ THỐNG GIỌNG ĐỌC 3 LỚP + CẮT CÂU CHO CHROME MÁY TÍNH + 6 FILE GHI ÂM
    ============================================================================ */
 
-// Ưu tiên 0: 6 file ghi âm riêng trong thư mục audio/ (thử lần lượt .mp3 rồi .m4a)
+// Lớp 1: 6 file ghi âm riêng trong thư mục audio/ (thử .mp3 trước, lỗi thì .m4a)
 const CUSTOM_AUDIO_MAP = {
     'ă': ['audio/aw.mp3', 'audio/aw.m4a'],
     'â': ['audio/aa.mp3', 'audio/aa.m4a'],
@@ -569,7 +689,7 @@ const CUSTOM_AUDIO_MAP = {
     'oc': ['audio/oc.mp3', 'audio/oc.m4a']
 };
 
-// Tầng 1: Dấu thanh
+// Chuẩn hóa phát âm 4 tầng
 const TONEMARK_MAP = {
     '\\': 'dấu huyền', 'huyền': 'dấu huyền',
     '/': 'dấu sắc', 'sắc': 'dấu sắc',
@@ -578,70 +698,30 @@ const TONEMARK_MAP = {
     '.': 'dấu nặng', 'nặng': 'dấu nặng'
 };
 
-// Tầng 2: Âm đầu & Nguyên âm đơn chuẩn tiểu học
 const INITIAL_CONSONANT_MAP = {
-    'a': 'a', 'ă': 'á', 'â': 'ớ', 'e': 'e', 'ê': 'ê',
-    'i': 'i', 'o': 'o', 'ô': 'ô', 'ơ': 'ơ', 'u': 'u', 'ư': 'ư', 'y': 'i dài',
     'b': 'bờ', 'c': 'cờ', 'd': 'dờ', 'đ': 'đờ',
-    'g': 'gờ', 'gh': 'gờ', 'h': 'hờ', 'k': 'ca',
+    'g': 'gờ', 'gh': 'gờ', 'h': 'hờ', 'k': 'ca', 'kh': 'khờ',
     'l': 'lờ', 'm': 'mờ', 'n': 'nờ',
     'ng': 'ngờ', 'ngh': 'ngờ', 'nh': 'nhờ',
     'p': 'pờ', 'ph': 'phờ', 'q': 'cu', 'qu': 'quờ',
     'r': 'rờ', 's': 'sờ', 't': 'tờ',
-    'th': 'thờ', 'tr': 'trờ', 'kh': 'khờ', 'v': 'vờ', 'x': 'xờ', 'ch': 'chờ', 'gi': 'di'
+    'th': 'thờ', 'tr': 'trờ', 'v': 'vờ', 'x': 'xờ', 'ch': 'chờ', 'gi': 'di',
+    'y': 'i dài', 'a': 'a', 'e': 'e', 'ê': 'ê', 'i': 'i',
+    'o': 'o', 'ô': 'ô', 'ơ': 'ơ', 'u': 'u', 'ư': 'ư'
 };
 
-// Tầng 3: Chuẩn hóa các vần dễ bị TTS đọc lướt / sai âm cuối
 const RHYME_PRONUNCIATION_MAP = {
-    'ă': 'á',
-    'â': 'ớ',
-    'oi': 'oi',
-    'ay': 'ay',
-    'au': 'au',
-    'iêu': 'yêu',
-    'iên': 'yên',
-    'iêm': 'yêm',
-    'uôi': 'vần uôi',
-    'ươu': 'vần ươu',
-    'oc': 'óc',
-    'ac': 'ác',
-    'uc': 'úc',
-    'ưc': 'ức',
-    'ôc': 'ốc',
-    'ăc': 'ắc',
-    'âc': 'ấc',
-    'uôc': 'uốc',
-    'iêc': 'iếc',
-    'ươc': 'ước',
-    'ach': 'ách',
-    'ich': 'ích',
-    'êch': 'ếch',
-    'op': 'óp',
-    'ap': 'áp',
-    'ăp': 'ắp',
-    'âp': 'ấp',
-    'ôp': 'ốp',
-    'ep': 'ép',
-    'êp': 'ếp',
-    'ip': 'íp',
-    'up': 'úp',
-    'ơp': 'ớp',
-    'iêp': 'iếp',
-    'ươp': 'ướp',
-    'ot': 'ót',
-    'at': 'át',
-    'ăt': 'ắt',
-    'ât': 'ất',
-    'ôt': 'ốt',
-    'ơt': 'ớt',
-    'et': 'ét',
-    'êt': 'ết',
-    'ut': 'út',
-    'ưt': 'ứt',
-    'it': 'ít',
-    'iêt': 'iết',
-    'uôt': 'uốt',
-    'ươt': 'ướt'
+    'ă': 'á', 'â': 'ớ', 'oc': 'óc',
+    'iêu': 'yêu', 'iên': 'yên', 'iêm': 'yêm',
+    'uôi': 'vần uôi', 'ươu': 'vần ươu',
+    'oi': 'oi', 'ay': 'ay', 'au': 'au',
+    'iêc': 'iếc', 'uôc': 'uốc', 'ước': 'ước', 'ươc': 'ước',
+    'êch': 'ếch', 'ich': 'ích', 'ach': 'ách',
+    'ep': 'ép', 'op': 'óp', 'ap': 'áp', 'ip': 'íp', 'up': 'úp',
+    'ơp': 'ớp', 'iêp': 'iếp', 'ươp': 'ướp',
+    'ut': 'út', 'ưt': 'ứt', 'it': 'ít', 'iêt': 'iết', 'uôt': 'uốt', 'ươt': 'ướt',
+    'uyêt': 'uyết', 'oat': 'oát', 'oăt': 'oắt',
+    'uc': 'úc', 'ưc': 'ức', 'ôc': 'ốc', 'ăc': 'ắc', 'âc': 'ấc'
 };
 
 let viVoice = null;
@@ -649,6 +729,7 @@ const customAudioPlayer = new Audio();
 const fallbackTTSAudio = new Audio();
 let activeSpeakingEl = null;
 let speakTimer = null;
+let chunkQueueId = 0; // Dùng để hủy hàng đợi cũ khi bé bấm ô khác
 
 function loadVietnameseVoice() {
     if (!('speechSynthesis' in window)) return;
@@ -663,7 +744,7 @@ if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
 }
 
-// Hiệu ứng âm thanh vui tai bằng Web Audio API (không cần URL ngoài)
+// Hiệu ứng âm thanh vui tai bằng Web Audio API
 const AudioFX = {
     ctx: null,
     init() {
@@ -700,10 +781,14 @@ const AudioFX = {
     wrong() {
         this.playTone(260, 0.16, 'sawtooth', 0.06);
         setTimeout(() => this.playTone(210, 0.2, 'sawtooth', 0.06), 140);
+    },
+    celebrate() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 0.18, 'triangle', 0.11), i * 95);
+        });
     }
 };
 
-// Mở khóa âm thanh trên iPhone / Android / Zalo ngay cú chạm đầu tiên
 function unlockAudio() {
     AudioFX.init();
     if ('speechSynthesis' in window) {
@@ -723,7 +808,7 @@ function cleanVietnameseText(text) {
     return String(text || '')
         .normalize('NFC')
         .replace(/^[-–•*]+\s*/gm, '')
-        .replace(/\s+/g, ' ')
+        .replace(/[ \t]+/g, ' ')
         .trim();
 }
 
@@ -735,12 +820,41 @@ function normalizeVietnameseSpeech(rawText, mode = 'auto') {
     if (TONEMARK_MAP[cleaned]) return TONEMARK_MAP[cleaned];
     if (TONEMARK_MAP[lower]) return TONEMARK_MAP[lower];
 
-    const isSingleToken = !cleaned.includes(' ') && cleaned.length <= 4;
+    const isSingleToken = !cleaned.includes(' ') && !cleaned.includes('\n') && cleaned.length <= 4;
     if (mode === 'sound' || isSingleToken) {
         if (INITIAL_CONSONANT_MAP[lower]) return INITIAL_CONSONANT_MAP[lower];
         if (RHYME_PRONUNCIATION_MAP[lower]) return RHYME_PRONUNCIATION_MAP[lower];
     }
     return cleaned;
+}
+
+// Cắt đoạn văn dài (>140 ký tự) thành các câu/cụm ngắn để Google TTS trên Chrome PC đọc trọn vẹn
+function splitTextToChunks(text, maxLen = 140) {
+    const rawParts = text
+        .replace(/\n+/g, '. ')
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+    const chunks = [];
+    rawParts.forEach(part => {
+        if (part.length <= maxLen) {
+            chunks.push(part);
+        } else {
+            const subParts = part.split(/(?<=,)\s+/);
+            let buf = '';
+            subParts.forEach(sub => {
+                if ((buf + ' ' + sub).trim().length <= maxLen) {
+                    buf = (buf + ' ' + sub).trim();
+                } else {
+                    if (buf) chunks.push(buf);
+                    buf = sub.trim();
+                }
+            });
+            if (buf) chunks.push(buf);
+        }
+    });
+    return chunks.length ? chunks : [text];
 }
 
 function clearSpeakingHighlight() {
@@ -750,53 +864,80 @@ function clearSpeakingHighlight() {
     }
 }
 
-function playWithTTS(rawText, rate, mode, el) {
+// Lớp 3: Google TTS dự phòng (cắt đoạn + 2 đầu phát tw-ob -> gtx)
+function playGoogleFallbackChunked(textToRead, rate) {
+    const myQueueId = ++chunkQueueId;
+    const chunks = splitTextToChunks(textToRead, 140);
+    const safeRate = Math.min(Math.max(rate, 0.72), 1.05);
+
+    const playChunk = (idx, clientType = 'tw-ob') => {
+        if (myQueueId !== chunkQueueId) return;
+        if (idx >= chunks.length) {
+            clearSpeakingHighlight();
+            return;
+        }
+        const encoded = encodeURIComponent(chunks[idx]);
+        fallbackTTSAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=${clientType}&q=${encoded}`;
+        fallbackTTSAudio.playbackRate = safeRate;
+        fallbackTTSAudio.onended = () => playChunk(idx + 1, 'tw-ob');
+        fallbackTTSAudio.onerror = () => {
+            if (clientType === 'tw-ob') {
+                playChunk(idx, 'gtx');
+            } else {
+                playChunk(idx + 1, 'tw-ob');
+            }
+        };
+        fallbackTTSAudio.play().catch(() => {
+            if (clientType === 'tw-ob') {
+                playChunk(idx, 'gtx');
+            } else {
+                clearSpeakingHighlight();
+            }
+        });
+    };
+    playChunk(0, 'tw-ob');
+}
+
+function playWithTTS(rawText, rate, mode) {
     const textToRead = normalizeVietnameseSpeech(rawText, mode);
-    if (!textToRead) return;
+    if (!textToRead) {
+        clearSpeakingHighlight();
+        return;
+    }
 
     loadVietnameseVoice();
 
-    // Lớp 1: Giọng hệ thống vi-VN (có độ trễ 70ms tránh Android nuốt âm đầu)
+    // Lớp 2: Giọng hệ thống vi-VN (trễ 70ms chống Android nuốt âm đầu)
     if ('speechSynthesis' in window && viVoice) {
         clearTimeout(speakTimer);
         speakTimer = setTimeout(() => {
-            const utter = new SpeechSynthesisUtterance(textToRead);
+            const utter = new SpeechSynthesisUtterance(textToRead.replace(/\n+/g, ', '));
             utter.voice = viVoice;
             utter.lang = 'vi-VN';
             utter.rate = rate;
             utter.pitch = 1.05;
             utter.onend = clearSpeakingHighlight;
-            utter.onerror = () => {
-                playGoogleFallbackTTS(textToRead, rate);
-            };
+            utter.onerror = () => playGoogleFallbackChunked(textToRead, rate);
             window.speechSynthesis.speak(utter);
         }, 70);
     } else {
-        // Lớp 2: Google Translate TTS dự phòng
-        playGoogleFallbackTTS(textToRead, rate);
+        playGoogleFallbackChunked(textToRead, rate);
     }
 }
 
-function playGoogleFallbackTTS(textToRead, rate) {
-    const encoded = encodeURIComponent(textToRead);
-    fallbackTTSAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encoded}`;
-    fallbackTTSAudio.playbackRate = Math.min(Math.max(rate, 0.7), 1.1);
-    fallbackTTSAudio.onended = clearSpeakingHighlight;
-    fallbackTTSAudio.onerror = clearSpeakingHighlight;
-    fallbackTTSAudio.play().catch(clearSpeakingHighlight);
-}
-
-// Hàm đọc chính: Ưu tiên 6 file ghi âm riêng (.mp3 -> .m4a) -> TTS 2 lớp
 function speakVietnamese(rawText, mode = 'auto', el = null) {
     const key = cleanVietnameseText(rawText).toLowerCase();
     const rate = appState.speed === 'slow' ? 0.72 : 0.90;
 
-    // Dừng âm thanh cũ
+    // Dừng mọi luồng đọc cũ
+    chunkQueueId++;
     clearTimeout(speakTimer);
     customAudioPlayer.pause();
     customAudioPlayer.onended = null;
     customAudioPlayer.onerror = null;
     fallbackTTSAudio.pause();
+    fallbackTTSAudio.onended = null;
+    fallbackTTSAudio.onerror = null;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
     clearSpeakingHighlight();
@@ -805,41 +946,36 @@ function speakVietnamese(rawText, mode = 'auto', el = null) {
         el.classList.add('speaking');
     }
 
-    // Kiểm tra file ghi âm riêng trong CUSTOM_AUDIO_MAP (chỉ khi đọc âm/vần đơn)
+    // Lớp 1: Ưu tiên 6 file ghi âm riêng trong thư mục audio/
     if (mode !== 'text' && CUSTOM_AUDIO_MAP[key]) {
         const candidates = CUSTOM_AUDIO_MAP[key];
-        const tryIndex = (idx) => {
+        const tryIdx = (idx) => {
             if (idx >= candidates.length) {
-                playWithTTS(rawText, rate, mode, el);
+                playWithTTS(rawText, rate, mode);
                 return;
             }
             customAudioPlayer.src = candidates[idx];
-            customAudioPlayer.playbackRate = 1.0; // Giữ nguyên giọng thật của cô
+            customAudioPlayer.playbackRate = 1.0;
             customAudioPlayer.onended = clearSpeakingHighlight;
-            customAudioPlayer.onerror = () => tryIndex(idx + 1);
-            customAudioPlayer.play().catch(() => tryIndex(idx + 1));
+            customAudioPlayer.onerror = () => tryIdx(idx + 1);
+            customAudioPlayer.play().catch(() => tryIdx(idx + 1));
         };
-        tryIndex(0);
+        tryIdx(0);
         return;
     }
 
-    playWithTTS(rawText, rate, mode, el);
+    playWithTTS(rawText, rate, mode);
 }
 
 /* ============================================================================
    3. QUẢN LÝ TRẠNG THÁI, CHẤM ĐIỂM THANG 10 & LƯU LOCALSTORAGE
    ============================================================================ */
-const STORAGE_KEY = 'vuon_uom_1_7_co_thao_v3';
+const STORAGE_KEY = 'vuon_uom_1_7_co_thao_v4';
 
 function createDefaultState() {
     const examsProgress = {};
     EXAMS.forEach(ex => {
-        examsProgress[ex.id] = {
-            readVans: [],
-            readWords: [],
-            passageDone: false,
-            answers: {} // { questionIdx: selectedOptionIdx }
-        };
+        examsProgress[ex.id] = { readVans: [], readWords: [], passageDone: false, answers: {} };
     });
     return {
         studentName: '',
@@ -848,6 +984,12 @@ function createDefaultState() {
         fontScale: 1,
         stars: 0,
         readAmVan: [],
+        kiemTra: {
+            readRhymes: [],
+            readWords: [],
+            readPassages: [],
+            answers: {} // { passageId: selectedOptionIdx }
+        },
         exams: examsProgress
     };
 }
@@ -855,17 +997,25 @@ function createDefaultState() {
 let appState = createDefaultState();
 let currentTab = 'amvan';
 let currentAmVanSubtab = 'dau';
+let currentKTStep = 'van';
+let currentKTPassageIdx = 0;
+let ktRhymeMode = 'all'; // 'all' | 'random6'
+let ktWordMode = 'all';  // 'all' | 'random6'
+let ktRandomRhymes = [];
+let ktRandomWords = [];
 let currentExamId = 'de1';
 let currentExamStep = 'van';
 let selectedWelcomeAvatar = 'bear';
 
 function loadState() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vuon_uom_1_7_co_thao_v3');
         if (!raw) return;
         const parsed = JSON.parse(raw);
         appState = Object.assign(createDefaultState(), parsed);
-        // Đảm bảo đủ 5 đề
+        if (!appState.kiemTra) {
+            appState.kiemTra = { readRhymes: [], readWords: [], readPassages: [], answers: {} };
+        }
         EXAMS.forEach(ex => {
             if (!appState.exams[ex.id]) {
                 appState.exams[ex.id] = { readVans: [], readWords: [], passageDone: false, answers: {} };
@@ -882,22 +1032,32 @@ function saveState() {
     } catch (e) {}
 }
 
+// Chấm điểm phần Kiểm Tra Đọc (Thang 10: Vần 2đ, Từ 2đ, Đọc 7 bài 2.5đ, Trắc nghiệm 7 câu 3.5đ)
+function calculateKTScore() {
+    const kt = appState.kiemTra;
+    const rhymeScore = Math.min(1, kt.readRhymes.length / 6) * 2.0;
+    const wordScore = Math.min(1, kt.readWords.length / 6) * 2.0;
+    const readScore = (kt.readPassages.length / KT_PASSAGES.length) * 2.5;
+    let correctCount = 0;
+    KT_PASSAGES.forEach(p => {
+        if (kt.answers[p.id] === p.correct) correctCount++;
+    });
+    const quizScore = correctCount * 0.5; // 7 * 0.5 = 3.5đ
+    return Math.round((rhymeScore + wordScore + readScore + quizScore) * 10) / 10;
+}
+
 function calculateExamScore(examId) {
     const exam = EXAMS.find(e => e.id === examId);
     const prog = appState.exams[examId];
     if (!exam || !prog) return 0;
-
-    // Vần: 2.5đ | Từ: 2.5đ | Đọc đoạn văn: 2.0đ | Đọc hiểu: 3.0đ
     const vanScore = (prog.readVans.length / exam.vans.length) * 2.5;
     const wordScore = (prog.readWords.length / exam.words.length) * 2.5;
     const passageScore = prog.passageDone ? 2.0 : 0;
-
     let correctCount = 0;
     exam.questions.forEach((q, idx) => {
         if (prog.answers[idx] === q.correct) correctCount++;
     });
     const quizScore = (correctCount / exam.questions.length) * 3.0;
-
     return Math.round((vanScore + wordScore + passageScore + quizScore) * 10) / 10;
 }
 
@@ -913,24 +1073,27 @@ function showToast(msg) {
     box.textContent = msg;
     box.classList.remove('opacity-0');
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-        box.classList.add('opacity-0');
-    }, 2000);
+    toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2100);
+}
+
+function pickRandomItems(arr, count) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
 }
 
 /* ============================================================================
-   4. HIỂN THỊ GIAO DIỆN (WELCOME, HEADER, 3 TAB, NGĂN KÉO CÀI ĐẶT)
+   4. HIỂN THỊ GIAO DIỆN (WELCOME, HEADER, 4 TAB)
    ============================================================================ */
 function renderAvatarPicker() {
-    const container = document.getElementById('avatarPicker');
-    container.innerHTML = AVATARS.map(av => {
+    document.getElementById('avatarPicker').innerHTML = AVATARS.map(av => {
         const active = av.id === selectedWelcomeAvatar;
         return `
-            <button
-                type="button"
-                onclick="selectAvatar('${av.id}')"
-                class="flex flex-col items-center p-2.5 rounded-2xl border-2 transition ${active ? 'border-orange-500 bg-amber-100 scale-105 shadow-sm' : 'border-slate-200 bg-slate-50'}"
-            >
+            <button type="button" onclick="selectAvatar('${av.id}')"
+                class="flex flex-col items-center p-2.5 rounded-2xl border-2 transition ${active ? 'border-orange-500 bg-amber-100 scale-105 shadow-sm' : 'border-slate-200 bg-slate-50'}">
                 <span class="text-3xl leading-none">${av.emoji}</span>
                 <span class="text-[11px] font-bold mt-1.5 text-slate-700">${av.label}</span>
             </button>
@@ -968,21 +1131,22 @@ function updateSpeedButtons() {
     }
 }
 
-// Chuyển 3 tab chính dưới đáy
 function switchMainTab(tab) {
     currentTab = tab;
     document.getElementById('tabAmVan').classList.toggle('hidden', tab !== 'amvan');
+    document.getElementById('tabKiemTra').classList.toggle('hidden', tab !== 'kiemtra');
     document.getElementById('tabLuyenDe').classList.toggle('hidden', tab !== 'luyende');
     document.getElementById('tabPhieuKhen').classList.toggle('hidden', tab !== 'phieukhen');
 
     document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tab;
-        btn.className = `bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-bold transition ${
-            isActive ? 'text-orange-600 bg-amber-100/80' : 'text-slate-500'
-        }`;
+        btn.classList.toggle('text-orange-600', isActive);
+        btn.classList.toggle('bg-amber-100/80', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
     });
 
     if (tab === 'amvan') renderAmVanGrid();
+    if (tab === 'kiemtra') renderKiemTraView();
     if (tab === 'luyende') renderExamView();
     if (tab === 'phieukhen') renderCertificateView();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1007,11 +1171,8 @@ function renderAmVanGrid() {
             const key = 'dau_' + item.symbol;
             const done = appState.readAmVan.includes(key);
             return `
-                <button
-                    type="button"
-                    onclick="handleAmVanTap('${key}', '${item.name}', this)"
-                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl p-4 flex flex-col items-center justify-center shadow-sm"
-                >
+                <button type="button" onclick="handleAmVanTap('${key}', '${item.name}', this)"
+                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl p-4 flex flex-col items-center justify-center shadow-sm">
                     <span class="text-4xl font-bold text-orange-600 leading-none mb-2">${item.symbol}</span>
                     <span class="text-xs font-bold text-slate-600 capitalize">${item.name}</span>
                 </button>
@@ -1024,13 +1185,10 @@ function renderAmVanGrid() {
             const done = appState.readAmVan.includes(key);
             const hasCustom = !!CUSTOM_AUDIO_MAP[am.normalize('NFC').toLowerCase()];
             return `
-                <button
-                    type="button"
-                    onclick="handleAmVanTap('${key}', '${am}', this)"
-                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-1 flex flex-col items-center justify-center shadow-sm relative"
-                >
+                <button type="button" onclick="handleAmVanTap('${key}', '${am}', this)"
+                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-1 flex flex-col items-center justify-center shadow-sm relative">
                     <span class="scaled-card-lg font-bold text-slate-800">${am}</span>
-                    ${hasCustom ? '<span class="absolute top-1 right-1.5 text-[10px]" title="Có giọng thu âm riêng">🎙️</span>' : ''}
+                    ${hasCustom ? '<span class="absolute top-1 right-1.5 text-[10px]">🎙️</span>' : ''}
                 </button>
             `;
         }).join('');
@@ -1041,13 +1199,10 @@ function renderAmVanGrid() {
             const done = appState.readAmVan.includes(key);
             const hasCustom = !!CUSTOM_AUDIO_MAP[van.normalize('NFC').toLowerCase()];
             return `
-                <button
-                    type="button"
-                    onclick="handleAmVanTap('${key}', '${van}', this)"
-                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3 px-1 flex flex-col items-center justify-center shadow-sm relative"
-                >
+                <button type="button" onclick="handleAmVanTap('${key}', '${van}', this)"
+                    class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3 px-1 flex flex-col items-center justify-center shadow-sm relative">
                     <span class="scaled-card-lg font-bold text-indigo-900">${van}</span>
-                    ${hasCustom ? '<span class="absolute top-1 right-1.5 text-[10px]" title="Có giọng thu âm riêng">🎙️</span>' : ''}
+                    ${hasCustom ? '<span class="absolute top-1 right-1.5 text-[10px]">🎙️</span>' : ''}
                 </button>
             `;
         }).join('');
@@ -1072,22 +1227,302 @@ window.handleAmVanTap = function(key, text, el) {
     }
 };
 
-/* ---------- TAB 2: LUYỆN ĐỀ (5 ĐỀ ÔN TẬP) ---------- */
+/* ---------- TAB 2: KIỂM TRA ĐỌC (TỪ DOC THANH TIENG K1.PDF) ---------- */
+function renderKiemTraView() {
+    document.getElementById('ktTotalScore').textContent = `${calculateKTScore().toFixed(1)} / 10`;
+
+    document.querySelectorAll('.kt-step-btn').forEach(btn => {
+        const active = btn.dataset.ktstep === currentKTStep;
+        btn.className = `kt-step-btn py-2 rounded-xl text-xs font-bold transition ${
+            active ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-600'
+        }`;
+    });
+
+    const content = document.getElementById('ktStepContent');
+    const kt = appState.kiemTra;
+
+    if (currentKTStep === 'van') {
+        const list = ktRhymeMode === 'random6' ? ktRandomRhymes : KT_RHYMES;
+        content.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setKTRhymeMode('all')"
+                    class="py-2.5 rounded-xl text-xs font-bold border-2 transition ${ktRhymeMode === 'all' ? 'bg-sky-100 border-sky-400 text-sky-900' : 'bg-white border-slate-200 text-slate-600'}">
+                    📋 Tất cả (${KT_RHYMES.length} vần)
+                </button>
+                <button type="button" onclick="setKTRhymeMode('random6')"
+                    class="py-2.5 rounded-xl text-xs font-bold border-2 transition ${ktRhymeMode === 'random6' ? 'bg-orange-100 border-orange-400 text-orange-900' : 'bg-white border-slate-200 text-slate-600'}">
+                    🎲 Bốc 6 vần thi thử
+                </button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600 px-1">
+                <span>Đọc từ 6 vần trở lên đạt trọn 2.0 điểm</span>
+                <span class="font-bold text-emerald-700">Đã đọc: ${kt.readRhymes.length} vần</span>
+            </div>
+            <div class="grid ${ktRhymeMode === 'random6' ? 'grid-cols-3 gap-2.5' : 'grid-cols-4 gap-2'}">
+                ${list.map(van => {
+                    const done = kt.readRhymes.includes(van);
+                    return `
+                        <button type="button" onclick="handleKTRhymeTap('${van}', this)"
+                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-1 flex items-center justify-center shadow-sm">
+                            <span class="scaled-card-lg font-bold text-indigo-900">${van}</span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+            <button type="button" onclick="setKTStep('tu')" class="w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-sm shadow active:scale-95">
+                Tiếp theo: 2. Ôn Từ Ngữ ➡️
+            </button>
+        `;
+    } else if (currentKTStep === 'tu') {
+        const list = ktWordMode === 'random6' ? ktRandomWords : KT_WORDS;
+        content.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setKTWordMode('all')"
+                    class="py-2.5 rounded-xl text-xs font-bold border-2 transition ${ktWordMode === 'all' ? 'bg-sky-100 border-sky-400 text-sky-900' : 'bg-white border-slate-200 text-slate-600'}">
+                    📋 Tất cả (${KT_WORDS.length} từ)
+                </button>
+                <button type="button" onclick="setKTWordMode('random6')"
+                    class="py-2.5 rounded-xl text-xs font-bold border-2 transition ${ktWordMode === 'random6' ? 'bg-orange-100 border-orange-400 text-orange-900' : 'bg-white border-slate-200 text-slate-600'}">
+                    🎲 Bốc 6 từ thi thử
+                </button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600 px-1">
+                <span>Đọc từ 6 từ trở lên đạt trọn 2.0 điểm</span>
+                <span class="font-bold text-emerald-700">Đã đọc: ${kt.readWords.length} từ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                ${list.map(word => {
+                    const done = kt.readWords.includes(word);
+                    return `
+                        <button type="button" onclick="handleKTWordTap('${word}', this)"
+                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-2 flex items-center justify-center shadow-sm">
+                            <span class="scaled-word font-bold text-slate-800 whitespace-nowrap">${word}</span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+            <button type="button" onclick="setKTStep('dochieu')" class="w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-sm shadow active:scale-95">
+                Tiếp theo: 3. Ôn Đọc Hiểu (7 bài) ➡️
+            </button>
+        `;
+    } else {
+        const p = KT_PASSAGES[currentKTPassageIdx];
+        const isRead = kt.readPassages.includes(p.id);
+        const chosen = kt.answers[p.id];
+        const safeFullText = (p.title + '. ' + p.content).replace(/'/g, "\\'").replace(/\n/g, '. ');
+        const safeQ = p.question.replace(/'/g, "\\'");
+
+        content.innerHTML = `
+            <!-- Dải chọn 7 bài đọc hiểu -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                ${KT_PASSAGES.map((item, idx) => {
+                    const active = idx === currentKTPassageIdx;
+                    const doneBoth = kt.readPassages.includes(item.id) && kt.answers[item.id] === item.correct;
+                    return `
+                        <button type="button" onclick="selectKTPassage(${idx})"
+                            class="shrink-0 px-3.5 py-2 rounded-xl border-2 text-xs font-bold transition flex items-center gap-1 ${
+                                active ? 'bg-orange-500 text-white border-orange-500 shadow' : 'bg-white text-slate-700 border-amber-200'
+                            }">
+                            <span>Bài ${idx + 1}</span>
+                            ${doneBoth ? '<span>✅</span>' : ''}
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+
+            <!-- Thẻ bài đọc thơ / đoạn văn -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-emerald-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                        ${p.type === 'poem' ? '🌸 Bài thơ' : '📖 Đoạn văn'} • Bài ${currentKTPassageIdx + 1}/7
+                    </span>
+                    ${isRead ? '<span class="text-xs font-bold text-emerald-600">✅ Đã đọc</span>' : ''}
+                </div>
+
+                <h3 class="text-xl font-bold text-emerald-800 text-center">${p.title}</h3>
+
+                ${p.type === 'poem'
+                    ? `<div class="scaled-poem text-slate-800 text-center whitespace-pre-line bg-amber-50/50 rounded-2xl p-3.5 border border-amber-100">${p.content}</div>`
+                    : `<p class="scaled-text text-slate-800 text-justify indent-5 bg-amber-50/50 rounded-2xl p-3.5 border border-amber-100">${p.content}</p>`
+                }
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="speakVietnamese('${safeFullText}', 'text', this)"
+                        class="sound-card py-3 rounded-xl bg-sky-100 text-sky-800 border border-sky-300 font-bold text-sm flex items-center justify-center gap-1.5">
+                        <span>🔊</span> Nghe cô đọc bài
+                    </button>
+                    <button type="button" onclick="markKTPassageRead('${p.id}')"
+                        class="py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-1 transition ${
+                            isRead ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        }">
+                        <span>${isRead ? '✅ Đã đọc xong' : '☑️ Em đã đọc xong'}</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thẻ Câu hỏi Trắc nghiệm đọc hiểu -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-amber-200 shadow-sm space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="font-bold text-slate-800 scaled-text">
+                        <span class="text-orange-600">❓ Câu hỏi:</span> ${p.question}
+                    </div>
+                    <button type="button" onclick="speakVietnamese('${safeQ}', 'text', this)"
+                        class="sound-card shrink-0 px-2.5 py-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1">
+                        <span>🔊</span> Nghe
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    ${p.options.map((opt, oIdx) => {
+                        let cls = 'bg-slate-50 border-slate-200 text-slate-800';
+                        if (chosen !== undefined) {
+                            if (oIdx === p.correct) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+                            else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-400 text-rose-800';
+                        }
+                        return `
+                            <button type="button" onclick="handleKTQuizAnswer('${p.id}', ${oIdx})"
+                                class="w-full text-left p-3.5 rounded-2xl border-2 text-sm transition active:scale-[0.99] ${cls}">
+                                <span class="font-bold">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+
+            <!-- Nút Bài trước / Bài sau -->
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectKTPassage(${Math.max(0, currentKTPassageIdx - 1)})"
+                    ${currentKTPassageIdx === 0 ? 'disabled' : ''}
+                    class="py-3 rounded-2xl bg-white border-2 border-amber-200 font-bold text-sm text-slate-700 disabled:opacity-40">
+                    ⬅️ Bài trước
+                </button>
+                ${currentKTPassageIdx < KT_PASSAGES.length - 1
+                    ? `<button type="button" onclick="selectKTPassage(${currentKTPassageIdx + 1})"
+                        class="py-3 rounded-2xl bg-orange-500 text-white font-bold text-sm shadow active:scale-95">
+                        Bài tiếp theo ➡️
+                       </button>`
+                    : `<button type="button" onclick="switchMainTab('phieukhen')"
+                        class="py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm shadow active:scale-95">
+                        🏆 Xem Phiếu Khen
+                       </button>`
+                }
+            </div>
+        `;
+    }
+}
+
+window.setKTStep = function(step) {
+    currentKTStep = step;
+    AudioFX.tap();
+    renderKiemTraView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.setKTRhymeMode = function(mode) {
+    ktRhymeMode = mode;
+    if (mode === 'random6') ktRandomRhymes = pickRandomItems(KT_RHYMES, 6);
+    AudioFX.tap();
+    renderKiemTraView();
+};
+
+window.setKTWordMode = function(mode) {
+    ktWordMode = mode;
+    if (mode === 'random6') ktRandomWords = pickRandomItems(KT_WORDS, 6);
+    AudioFX.tap();
+    renderKiemTraView();
+};
+
+window.handleKTRhymeTap = function(van, el) {
+    AudioFX.tap();
+    speakVietnamese(van, 'sound', el);
+    const kt = appState.kiemTra;
+    if (!kt.readRhymes.includes(van)) {
+        kt.readRhymes.push(van);
+        saveState();
+        el.classList.add('read-done');
+        el.classList.remove('bg-white', 'border-amber-200');
+        document.getElementById('ktTotalScore').textContent = `${calculateKTScore().toFixed(1)} / 10`;
+        if (kt.readRhymes.length === 6) {
+            addStar(2);
+            AudioFX.correct();
+            showToast('🌟 Đạt trọn 2.0đ phần Ôn Vần (+2 Sao)!');
+        }
+    }
+};
+
+window.handleKTWordTap = function(word, el) {
+    AudioFX.tap();
+    speakVietnamese(word, 'text', el);
+    const kt = appState.kiemTra;
+    if (!kt.readWords.includes(word)) {
+        kt.readWords.push(word);
+        saveState();
+        el.classList.add('read-done');
+        el.classList.remove('bg-white', 'border-amber-200');
+        document.getElementById('ktTotalScore').textContent = `${calculateKTScore().toFixed(1)} / 10`;
+        if (kt.readWords.length === 6) {
+            addStar(2);
+            AudioFX.correct();
+            showToast('🌟 Đạt trọn 2.0đ phần Ôn Từ (+2 Sao)!');
+        }
+    }
+};
+
+window.selectKTPassage = function(idx) {
+    currentKTPassageIdx = idx;
+    AudioFX.tap();
+    renderKiemTraView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.markKTPassageRead = function(id) {
+    const kt = appState.kiemTra;
+    if (!kt.readPassages.includes(id)) {
+        kt.readPassages.push(id);
+        addStar(1);
+        AudioFX.correct();
+        const name = appState.studentName || 'con';
+        showToast('⭐ +1 Sao! Bé đọc bài rất tốt!');
+        speakVietnamese(`Cô Thảo khen ${name} đọc bài rất to và rõ ràng nhé!`, 'text');
+        renderKiemTraView();
+    } else {
+        showToast('✅ Con đã hoàn thành đọc bài này rồi!');
+    }
+};
+
+window.handleKTQuizAnswer = function(id, oIdx) {
+    const p = KT_PASSAGES.find(item => item.id === id);
+    const kt = appState.kiemTra;
+    const alreadyCorrect = kt.answers[id] === p.correct;
+    kt.answers[id] = oIdx;
+    saveState();
+
+    const name = appState.studentName || 'con';
+    if (oIdx === p.correct) {
+        AudioFX.celebrate();
+        if (!alreadyCorrect) {
+            addStar(2);
+            showToast('🎉 Chính xác! +2 Sao Điểm Tốt!');
+        }
+        speakVietnamese(`Đúng rồi! Cô Thảo khen bé ${name} trả lời rất thông minh!`, 'text');
+    } else {
+        AudioFX.wrong();
+        showToast('💪 Chưa đúng rồi, bé đọc kỹ lại bài nhé!');
+        speakVietnamese(`${name} đọc kỹ lại bài và chọn lại đáp án đúng nhé!`, 'text');
+    }
+    renderKiemTraView();
+};
+
+/* ---------- TAB 3: LUYỆN ĐỀ (5 ĐỀ ÔN TẬP) ---------- */
 function renderExamSelector() {
-    const container = document.getElementById('examSelector');
-    container.innerHTML = EXAMS.map(ex => {
+    document.getElementById('examSelector').innerHTML = EXAMS.map(ex => {
         const active = ex.id === currentExamId;
         const score = calculateExamScore(ex.id);
         return `
-            <button
-                type="button"
-                onclick="selectExam('${ex.id}')"
+            <button type="button" onclick="selectExam('${ex.id}')"
                 class="shrink-0 px-4 py-2 rounded-2xl border-2 font-bold text-sm transition flex items-center gap-1.5 ${
-                    active
-                        ? 'bg-orange-500 text-white border-orange-500 shadow-md'
-                        : 'bg-white text-slate-700 border-amber-200'
-                }"
-            >
+                    active ? 'bg-orange-500 text-white border-orange-500 shadow-md' : 'bg-white text-slate-700 border-amber-200'
+                }">
                 <span>${ex.shortTitle}</span>
                 ${score >= 8 ? '<span>🌟</span>' : ''}
             </button>
@@ -1131,11 +1566,8 @@ function renderExamView() {
                 ${exam.vans.map((van, idx) => {
                     const done = prog.readVans.includes(idx);
                     return `
-                        <button
-                            type="button"
-                            onclick="handleExamVanTap(${idx}, '${van}', this)"
-                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-1 flex items-center justify-center shadow-sm"
-                        >
+                        <button type="button" onclick="handleExamVanTap(${idx}, '${van}', this)"
+                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-1 flex items-center justify-center shadow-sm">
                             <span class="scaled-card-lg font-bold text-indigo-900">${van}</span>
                         </button>
                     `;
@@ -1151,16 +1583,12 @@ function renderExamView() {
                 <span>Chạm từng từ để nghe đọc mẫu (2.5 điểm)</span>
                 <span class="font-bold text-emerald-700">${prog.readWords.length}/${exam.words.length} từ</span>
             </div>
-            <!-- Bảng Từ 2 cột không gãy dòng -->
             <div class="grid grid-cols-2 gap-2.5">
                 ${exam.words.map((word, idx) => {
                     const done = prog.readWords.includes(idx);
                     return `
-                        <button
-                            type="button"
-                            onclick="handleExamWordTap(${idx}, '${word}', this)"
-                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-2 flex items-center justify-center shadow-sm"
-                        >
+                        <button type="button" onclick="handleExamWordTap(${idx}, '${word}', this)"
+                            class="sound-card ${done ? 'read-done' : 'bg-white border-amber-200'} border-2 rounded-2xl py-3.5 px-2 flex items-center justify-center shadow-sm">
                             <span class="scaled-word font-bold text-slate-800 whitespace-nowrap">${word}</span>
                         </button>
                     `;
@@ -1175,11 +1603,8 @@ function renderExamView() {
             <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm space-y-2">
                 <div class="text-xs font-bold text-orange-700 uppercase">Luyện đọc câu (Chạm từng câu để nghe)</div>
                 ${exam.sentences.map(s => `
-                    <button
-                        type="button"
-                        onclick="speakVietnamese('${s.replace(/'/g, "\\'")}', 'text', this)"
-                        class="sound-card w-full text-left p-3 rounded-xl bg-amber-50/70 border border-amber-200 scaled-text text-slate-800 flex items-start gap-2"
-                    >
+                    <button type="button" onclick="speakVietnamese('${s.replace(/'/g, "\\'")}', 'text', this)"
+                        class="sound-card w-full text-left p-3 rounded-xl bg-amber-50/70 border border-amber-200 scaled-text text-slate-800 flex items-start gap-2">
                         <span class="shrink-0 mt-0.5">🔊</span>
                         <span>${s}</span>
                     </button>
@@ -1187,31 +1612,19 @@ function renderExamView() {
             </div>
 
             <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm space-y-3">
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-emerald-800">${exam.storyTitle}</h3>
-                </div>
-                <p class="scaled-text text-slate-800 leading-relaxed text-justify indent-5">
-                    ${exam.passage}
-                </p>
+                <h3 class="text-xl font-bold text-emerald-800 text-center">${exam.storyTitle}</h3>
+                <p class="scaled-text text-slate-800 leading-relaxed text-justify indent-5">${exam.passage}</p>
                 ${exam.author ? `<div class="text-right text-sm italic text-slate-500">${exam.author}</div>` : ''}
 
                 <div class="grid grid-cols-2 gap-2 pt-2">
-                    <button
-                        type="button"
-                        onclick="speakVietnamese('${(exam.storyTitle + '. ' + exam.passage).replace(/'/g, "\\'")}', 'text', this)"
-                        class="sound-card py-3 rounded-xl bg-sky-100 text-sky-800 border border-sky-300 font-bold text-sm flex items-center justify-center gap-1.5"
-                    >
+                    <button type="button" onclick="speakVietnamese('${(exam.storyTitle + '. ' + exam.passage).replace(/'/g, "\\'")}', 'text', this)"
+                        class="sound-card py-3 rounded-xl bg-sky-100 text-sky-800 border border-sky-300 font-bold text-sm flex items-center justify-center gap-1.5">
                         <span>🔊</span> Nghe đọc bài
                     </button>
-                    <button
-                        type="button"
-                        onclick="markPassageDone()"
+                    <button type="button" onclick="markPassageDone()"
                         class="py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-1.5 transition ${
-                            prog.passageDone
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        }"
-                    >
+                            prog.passageDone ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        }">
                         <span>${prog.passageDone ? '✅ Đã đọc xong' : '☑️ Con đã đọc'}</span>
                     </button>
                 </div>
@@ -1223,9 +1636,7 @@ function renderExamView() {
         `;
     } else {
         content.innerHTML = `
-            <div class="text-xs text-slate-600 px-1">
-                Bé chọn đáp án đúng cho mỗi câu hỏi nhé (3.0 điểm):
-            </div>
+            <div class="text-xs text-slate-600 px-1">Bé chọn đáp án đúng cho mỗi câu hỏi nhé (3.0 điểm):</div>
             ${exam.questions.map((qObj, qIdx) => {
                 const chosen = prog.answers[qIdx];
                 return `
@@ -1234,11 +1645,8 @@ function renderExamView() {
                             <div class="font-bold text-slate-800 scaled-text">
                                 <span class="text-orange-600">Câu ${qIdx + 1}:</span> ${qObj.q}
                             </div>
-                            <button
-                                type="button"
-                                onclick="speakVietnamese('${qObj.q.replace(/'/g, "\\'")}', 'text', this)"
-                                class="sound-card shrink-0 w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center"
-                            >
+                            <button type="button" onclick="speakVietnamese('${qObj.q.replace(/'/g, "\\'")}', 'text', this)"
+                                class="sound-card shrink-0 w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
                                 🔊
                             </button>
                         </div>
@@ -1246,18 +1654,12 @@ function renderExamView() {
                             ${qObj.options.map((opt, oIdx) => {
                                 let cls = 'bg-slate-50 border-slate-200 text-slate-800';
                                 if (chosen !== undefined) {
-                                    if (oIdx === qObj.correct) {
-                                        cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
-                                    } else if (oIdx === chosen) {
-                                        cls = 'bg-rose-100 border-rose-400 text-rose-800';
-                                    }
+                                    if (oIdx === qObj.correct) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+                                    else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-400 text-rose-800';
                                 }
                                 return `
-                                    <button
-                                        type="button"
-                                        onclick="handleQuizAnswer(${qIdx}, ${oIdx})"
-                                        class="w-full text-left p-3 rounded-xl border-2 text-sm transition active:scale-[0.99] ${cls}"
-                                    >
+                                    <button type="button" onclick="handleQuizAnswer(${qIdx}, ${oIdx})"
+                                        class="w-full text-left p-3 rounded-xl border-2 text-sm transition active:scale-[0.99] ${cls}">
                                         ${String.fromCharCode(65 + oIdx)}. ${opt}
                                     </button>
                                 `;
@@ -1266,7 +1668,6 @@ function renderExamView() {
                     </div>
                 `;
             }).join('')}
-
             <button type="button" onclick="switchMainTab('phieukhen')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-base shadow-md active:scale-95">
                 🏆 Xem Phiếu Khen Của Cô Thảo
             </button>
@@ -1339,7 +1740,7 @@ window.handleQuizAnswer = function(qIdx, oIdx) {
 
     const name = appState.studentName || 'con';
     if (oIdx === exam.questions[qIdx].correct) {
-        AudioFX.correct();
+        AudioFX.celebrate();
         if (!alreadyCorrect) {
             addStar(2);
             showToast('🎉 Chính xác! +2 Sao Điểm Tốt!');
@@ -1353,22 +1754,22 @@ window.handleQuizAnswer = function(qIdx, oIdx) {
     renderExamView();
 };
 
-/* ---------- TAB 3: PHIẾU KHEN ĐIỆN TỬ ---------- */
+/* ---------- TAB 4: PHIẾU KHEN ĐIỆN TỬ ---------- */
 function renderCertificateView() {
     const av = AVATARS.find(a => a.id === appState.avatarId) || AVATARS[0];
     const name = appState.studentName || 'Bé Chăm Ngoan';
-    const totalAmVan = DAU_THANH.length + AM_DAU.length + VAN_TONG_HOP.length;
+    const ktScore = calculateKTScore();
 
     let sumScore = 0;
     EXAMS.forEach(ex => { sumScore += calculateExamScore(ex.id); });
     const avgScore = sumScore / EXAMS.length;
 
-    let badge = '🌱 Mầm Non Chăm Chỉ';
-    let note = `“Cô Thảo khen ${name} đã bắt đầu ôn tập rất tích cực. Con cố gắng luyện đọc thêm mỗi ngày nhé!”`;
-    if (avgScore >= 8.5 || appState.stars >= 25) {
+    let badge = '🌱 Bé Đọc Giỏi';
+    let note = `“Cô Thảo khen ${name} đã tích cực ôn tập Tiếng Việt. Con cố gắng luyện đọc thêm mỗi ngày nhé!”`;
+    if (ktScore >= 8.5 || avgScore >= 8.5 || appState.stars >= 30) {
         badge = '👑 Chăm Ngoan Xuất Sắc';
-        note = `“Cô Thảo khen ${name} học cực kỳ xuất sắc! Con đọc to, rõ ràng và trả lời rất thông minh!”`;
-    } else if (avgScore >= 5 || appState.stars >= 10) {
+        note = `“Cô Thảo khen ${name} học cực kỳ xuất sắc! Con đọc to, rõ ràng và trả lời câu hỏi rất thông minh!”`;
+    } else if (ktScore >= 5 || avgScore >= 5 || appState.stars >= 12) {
         badge = '🐝 Ong Vàng Chăm Chỉ';
         note = `“Cô Thảo khen ${name} rất chăm chỉ ôn tập Tiếng Việt. Con tiếp tục phát huy nhé!”`;
     }
@@ -1377,23 +1778,25 @@ function renderCertificateView() {
     document.getElementById('certStudentName').textContent = name;
     document.getElementById('certBadgeTitle').textContent = badge;
     document.getElementById('certStars').textContent = `⭐ ${appState.stars}`;
+    document.getElementById('certKTScore').textContent = `${ktScore.toFixed(1)}/10`;
     document.getElementById('certAvgScore').textContent = `${avgScore.toFixed(1)}/10`;
-    document.getElementById('certAmVan').textContent = `${appState.readAmVan.length}/${totalAmVan}`;
     document.getElementById('certTeacherNote').textContent = note;
 
     const now = new Date();
     document.getElementById('certDate').textContent = `Ngày ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
 
-    // Bảng điểm 5 đề
-    const list = document.getElementById('scoreSummaryList');
-    list.innerHTML = EXAMS.map(ex => {
-        const s = calculateExamScore(ex.id);
-        const pct = Math.min(100, Math.round(s * 10));
+    const rows = [
+        { label: '⭐ Kiểm Tra Đọc Thành Tiếng (Trọng tâm)', score: ktScore, highlight: true },
+        ...EXAMS.map(ex => ({ label: `${ex.title} – ${ex.storyTitle}`, score: calculateExamScore(ex.id), highlight: false }))
+    ];
+
+    document.getElementById('scoreSummaryList').innerHTML = rows.map(r => {
+        const pct = Math.min(100, Math.round(r.score * 10));
         return `
-            <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100">
+            <div class="p-2.5 rounded-xl ${r.highlight ? 'bg-orange-50 border-2 border-orange-200' : 'bg-amber-50/60 border border-amber-100'}">
                 <div class="flex items-center justify-between text-xs font-bold mb-1">
-                    <span class="text-slate-700">${ex.title} – ${ex.storyTitle}</span>
-                    <span class="${s >= 8 ? 'text-emerald-600' : 'text-orange-600'}">${s.toFixed(1)} / 10</span>
+                    <span class="${r.highlight ? 'text-orange-800' : 'text-slate-700'}">${r.label}</span>
+                    <span class="${r.score >= 8 ? 'text-emerald-600' : 'text-orange-600'}">${r.score.toFixed(1)} / 10</span>
                 </div>
                 <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden">
                     <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all" style="width:${pct}%"></div>
@@ -1438,7 +1841,6 @@ window.onload = function() {
         document.getElementById('studentNameInput').value = appState.studentName;
     }
 
-    // Nút BẮT ĐẦU HỌC (mở khóa âm thanh & chào tên bé)
     document.getElementById('startLearningBtn').addEventListener('click', () => {
         const input = document.getElementById('studentNameInput');
         const err = document.getElementById('nameErrorMsg');
@@ -1459,14 +1861,13 @@ window.onload = function() {
         updateHeaderUI();
 
         document.getElementById('welcomeScreen').classList.add('hidden');
-        switchMainTab('amvan');
+        switchMainTab('kiemtra');
 
         setTimeout(() => {
             speakVietnamese(`Chào mừng bé ${name} đến với lớp ôn tập Tiếng Việt của cô Thảo nhé!`, 'text');
         }, 180);
     });
 
-    // Thanh điều hướng 3 tab dưới đáy
     document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             AudioFX.tap();
@@ -1474,7 +1875,6 @@ window.onload = function() {
         });
     });
 
-    // 3 nhóm con của Tab Âm - Vần
     document.querySelectorAll('.amvan-subtab').forEach(btn => {
         btn.addEventListener('click', () => {
             currentAmVanSubtab = btn.dataset.subtab;
@@ -1483,20 +1883,19 @@ window.onload = function() {
         });
     });
 
-    // 4 bước của Tab Luyện Đề
-    document.querySelectorAll('.exam-step-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            setExamStep(btn.dataset.step);
-        });
+    document.querySelectorAll('.kt-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => setKTStep(btn.dataset.ktstep));
     });
 
-    // Nghe cô khen trên Phiếu Khen
+    document.querySelectorAll('.exam-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => setExamStep(btn.dataset.step));
+    });
+
     document.getElementById('playTeacherPraiseBtn').addEventListener('click', (e) => {
         const name = appState.studentName || 'con';
         speakVietnamese(`Cô Thảo khen bé ${name} lớp Một gạch Bảy rất chăm ngoan và học giỏi! Con đã đạt được ${appState.stars} sao điểm tốt rồi đấy!`, 'text', e.currentTarget);
     });
 
-    // Ngăn kéo Cài đặt
     document.getElementById('openSettingsBtn').addEventListener('click', openSettingsDrawer);
     document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsDrawer);
     document.getElementById('settingsBackdrop').addEventListener('click', closeSettingsDrawer);
